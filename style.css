@@ -79,6 +79,16 @@ a { color: var(--blue); }
   color: var(--muted);
   font-size: 0.9rem;
 }
+.controls input[type="search"] {
+  flex: 1 1 220px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font: inherit;
+}
+.controls input[type="search"]:focus { outline: none; border-color: var(--purple); }
 .controls select {
   background: var(--panel);
   color: var(--text);

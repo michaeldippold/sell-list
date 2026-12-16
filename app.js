@@ -2,6 +2,12 @@
   const list = document.getElementById("list");
   const sortEl = document.getElementById("sort");
   const showSoldEl = document.getElementById("showSold");
+  const searchEl = document.getElementById("search");
+
+  // Matches against name, description and contents, case-insensitive.
+  const matches = (g, q) =>
+    !q || [g.name, g.description, g.condition, ...(g.contents || [])]
+      .some((t) => t && t.toLowerCase().includes(q));
 
   const esc = (s) =>
     String(s ?? "").replace(/[&<>"']/g, (c) =>
@@ -56,14 +62,17 @@
   }
 
   function render() {
-    const visible = GAMES.filter((g) => showSoldEl.checked || g.status !== "sold");
+    const q = searchEl.value.trim().toLowerCase();
+    const visible = GAMES.filter((g) =>
+      (showSoldEl.checked || g.status !== "sold") && matches(g, q));
     const html = SECTIONS.map((s) => {
       const games = visible.filter((g) => g.section === s.id);
       if (!games.length) return "";
       return `<section><h2 class="section-title">${esc(s.title)} <span>${games.length}</span></h2>
         <div class="list">${sorted(games).map(card).join("")}</div></section>`;
     }).join("");
-    list.innerHTML = html || "<p>Everything's gone! Thanks for looking.</p>";
+    list.innerHTML = html ||
+      (q ? "<p>No games match that search.</p>" : "<p>Everything's gone! Thanks for looking.</p>");
   }
 
   const available = GAMES.filter((g) => g.status !== "sold").length;
@@ -81,6 +90,7 @@
     document.body.appendChild(box);
   });
 
+  searchEl.addEventListener("input", render);
   sortEl.addEventListener("change", render);
   showSoldEl.addEventListener("change", render);
   render();
