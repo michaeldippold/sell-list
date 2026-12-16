@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Games for Sale</title>
+  <meta name="description" content="Games I'm selling before my move.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="intro">
+    <img class="me" src="images/me.jpg" alt="Photo of Michael" onerror="this.remove()">
+    <div>
+      <h1>Hi, I'm Michael</h1>
+      <p>
+        Thanks for stopping by! I'm moving soon and need to clear out my game collection,
+        so everything below is up for grabs. Send me a message with what you're interested
+        in and we'll work out pickup.
+      </p>
+      <p class="obo">
+        <strong>Everything is OBO</strong> (or best offer). Reasonable offers are welcome,
+        but very low offers on the bigger games will be ignored.
+      </p>
+      <p class="meta" id="meta"></p>
+    </div>
+  </header>
+
+  <nav class="controls">
+    <label>Sort
+      <select id="sort">
+        <option value="name">Name</option>
+        <option value="price-asc">Price: low → high</option>
+        <option value="price-desc">Price: high → low</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="showSold"> Show sold</label>
+  </nav>
+
+  <main id="list"></main>
+
+  <footer>
+    <p>Last updated <span id="updated"></span></p>
+  </footer>
+
+  <script src="games.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
