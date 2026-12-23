@@ -66,7 +66,6 @@ To be settled during the photo session. Remove items as they are resolved.
 
 - Prices for every game with `price: null`.
 - Condition for every game.
-- Still no photo: Guards of Atlantis II.
 - Terraforming Mars: is Prelude included?
 - Honey Buzz: deluxe or base?
 - Oathsworn: what is the black hardcover book? Frosthaven: what are the wooden trackers and hex pieces called?

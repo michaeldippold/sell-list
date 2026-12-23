@@ -136,8 +136,9 @@ const GAMES = [
     name: "Guards of Atlantis II",
     price: 400,
     status: "available",
-    sealed: true,
-    image: "",
+    image: "images/guards-of-atlantis-ii.jpg",
+    moreImages: ["images/guards-of-atlantis-ii-boards.jpg"],
+    condition: "The game and all three hero packs are still in shrink. Neoprene Game Board I is out of its wrapper; Board II is still wrapped.",
     contentsConfirmed: false,
     contents: [
       "Guards of Atlantis II",
