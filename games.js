@@ -393,18 +393,19 @@ const GAMES = [
     ],
     contentsConfirmed: false,
     description:
-      "The highlight is the big wooden map holder: multi-layered, pre-painted, still in its " +
-      "shipping box and in near-perfect condition.",
+      "Comes with lots of extras from the crowdfunding campaign. The highlight is the big wooden map " +
+      "frame: multi-layered, pre-painted, still in its shipping box and in near-perfect condition. " +
+      "The in-game map slides in through the top. All the wooden accessories are made by Laserox.",
     contents: [
       "Frosthaven",
-      "Wooden map holder (multi-layered, pre-painted)",
+      "Wooden map frame (multi-layered, pre-painted)",
       "Removable Sticker Set",
       "Solo Scenarios book",
       "Frosthaven carrying bag",
       "4 wooden player dashboard kits (unassembled)",
       "Wooden element tracker kit (unassembled)",
-      "4 wooden trackers",
-      "4 wooden and cork hex pieces with a stand",
+      "4 wooden player trackers with health and experience dials",
+      "4 wood and cork coasters with character class logos, plus a stand",
     ],
   },
   {
@@ -531,7 +532,7 @@ const GAMES = [
       "Mystery Chest 2",
       "Terrain Box",
       "Armory",
-      "Hardcover book",
+      "Hardcover art book",
       "Dice tray",
     ],
   },

@@ -68,5 +68,4 @@ To be settled during the photo session. Remove items as they are resolved.
 - Condition for every game.
 - Terraforming Mars: is Prelude included?
 - Honey Buzz: deluxe or base?
-- Oathsworn: what is the black hardcover book? Frosthaven: what are the wooden trackers and hex pieces called?
 - Root RPG: what is the illustrated piece at the back left?
