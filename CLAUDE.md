@@ -51,6 +51,8 @@ backdrop, so the listings look like things actually owned. Don't use stock or pu
 
 - The Marvel "Undaunted" sets are Unmatched, "El Dorado" is The Quest for El Dorado, and
   "the boss fight one" is Primal: The Awakening.
+- The three Unmatched boxes are one listing, with the group photo. If they're split up, the Black
+  Panther promo goes with For King and Country.
 - The Final Girl Krampus add-on is listed separately from the Final Girl bundle.
 - Michael is keeping base Cartographers and Age of Innovation, so don't list them. Cartographers
   Heroes is for sale.
