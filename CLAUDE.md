@@ -64,10 +64,9 @@ backdrop, so the listings look like things actually owned. Don't use stock or pu
 To be settled during the photo session. Remove items as they are resolved.
 
 - Prices for every game with `price: null`.
-- Condition for every game, including what exactly is damaged on Euthia.
-- Final Girl: is the core box inside the Season 1 Big Box? The Series 2 box says it needs one.
-- Still no photo: Guards of Atlantis II, Nemesis, Frosthaven, Cartographers, Nemo's War.
+- Condition for every game.
+- Still no photo: Guards of Atlantis II, Cartographers.
 - Terraforming Mars: is Prelude included?
 - Honey Buzz: deluxe or base?
-- Frosthaven: list the accessories.
+- Oathsworn: what is the black hardcover book? Frosthaven: what are the wooden trackers and hex pieces called?
 - Root RPG: what is the illustrated piece at the back left?

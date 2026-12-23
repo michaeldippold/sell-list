@@ -216,6 +216,7 @@ const GAMES = [
     price: null,
     status: "available",
     image: "images/great-wall.jpg",
+    moreImages: ["images/great-wall-playmat.jpg"],
     contentsConfirmed: false,
     contents: [
       "Base game",
@@ -234,7 +235,7 @@ const GAMES = [
     name: "Nemesis",
     price: 300,
     status: "available",
-    image: "",
+    image: "images/nemesis.jpg",
     contentsConfirmed: false,
     contents: [
       "Nemesis base game",
@@ -243,6 +244,7 @@ const GAMES = [
       "Carnomorphs",
       "Aftermath",
       "Terrain expansion",
+      "Lockdown stretch goals",
       "Medic expansion",
       "Nemesis neoprene playmat",
       "Lockdown neoprene playmat",
@@ -348,7 +350,7 @@ const GAMES = [
     image: "images/final-girl.jpg",
     contentsConfirmed: false,
     contents: [
-      "Season 1 Big Box",
+      "Season 1 Big Box (includes the core box you need to play)",
       "Series 2 box (sealed)",
       "Series 2 miniatures",
       "Series 2 Lore & Scenario book",
@@ -365,7 +367,10 @@ const GAMES = [
     status: "available",
     image: "images/euthia.jpg",
     contentsConfirmed: false,
-    condition: "Some damage to the packaging and cardboard. Ask me for details.",
+    condition:
+      "The box lid has a big tear along one of its long top edges, patched with clear packing tape. " +
+      "Some of the cardboard towers that hold the card decks are missing. As far as I know they only " +
+      "hold cards, so you can just set the decks on the table. I'll price it well below a new copy.",
     contents: [
       "Euthia: Torment of Resurrection",
       "Deluxe Expansion",
@@ -378,7 +383,13 @@ const GAMES = [
     name: "Frosthaven",
     price: null,
     status: "available",
-    image: "",
+    image: "images/frosthaven.jpg",
+    moreImages: [
+      "images/frosthaven-map-holder.jpg",
+      "images/frosthaven-bag.jpg",
+      "images/frosthaven-wooden-pieces.jpg",
+      "images/frosthaven-dashboards.jpg",
+    ],
     contentsConfirmed: false,
     description:
       "The highlight is the big wooden map holder: multi-layered, pre-painted, still in its " +
@@ -386,12 +397,18 @@ const GAMES = [
     contents: [
       "Frosthaven",
       "Wooden map holder (multi-layered, pre-painted)",
-      "All my accessories", // TODO: list them
+      "Removable Sticker Set",
+      "Solo Scenarios book",
+      "Frosthaven carrying bag",
+      "4 wooden player dashboard kits (unassembled)",
+      "Wooden element tracker kit (unassembled)",
+      "4 wooden trackers",
+      "4 wooden and cork hex pieces with a stand",
     ],
   },
   {
     section: "big",
-    name: "Middara: Unintentional Malum, Act 1",
+    name: "Middara: Unintentional Malum Act 1",
     price: null,
     status: "available",
     sealed: true,
@@ -405,9 +422,9 @@ const GAMES = [
   { section: "small", name: "Slay the Spire: The Board Game (Collector's Edition)", price: null, status: "available", image: "images/slay-the-spire.jpg" },
   { section: "small", name: "Oath: Chronicles of Empire & Exile", price: null, status: "available", image: "images/oath.jpg",
     contents: ["Base game", "Chronicle Book (journal)"] },
-  { section: "small", name: "On Mars", price: null, status: "available", image: "images/on-mars.jpg",
+  { section: "small", name: "On Mars", price: null, status: "available", sealed: true, image: "images/on-mars.jpg",
     contents: ["Base game", "Alien Invasion expansion", "Upgrade Pack", "Bag of extra wooden pieces"] },
-  { section: "small", name: "Lisboa", price: null, status: "available", image: "images/lisboa.jpg" },
+  { section: "small", name: "Lisboa", price: null, status: "available", sealed: true, image: "images/lisboa.jpg" },
   { section: "small", name: "Keep the Heroes Out!", price: null, status: "available", image: "images/keep-the-heroes-out.jpg",
     contents: ["Base game", "Boss Battles expansion", "Guild Master's Revenge expansion",
       "The Great Dreamer", "Sparkling Guardian (two copies)", "Cozy Dungeon"] },
@@ -455,7 +472,7 @@ const GAMES = [
   { section: "small", name: "Davy Jones' Locker", price: null, status: "available", image: "images/davy-jones-locker.jpg",
     contents: ["The Kraken Wakes (base game)", "Curse of the Ghost Ships expansion", "Playmat", "Kraken Modifiers mat"] },
   { section: "small", name: "Atlantis Rising", price: null, status: "available", image: "images/atlantis-rising.jpg" },
-  { section: "small", name: "Nemo's War", price: null, status: "available", image: "" },
+  { section: "small", name: "Nemo's War", price: null, status: "available", image: "images/nemos-war.jpg" },
   { section: "small", name: "The Quest for El Dorado", price: null, status: "available", image: "images/quest-for-el-dorado.jpg" },
   { section: "small", name: "Abomination: The Heir of Frankenstein", price: null, status: "available", image: "images/abomination.jpg" },
   { section: "small", name: "Honey Buzz", price: null, status: "available", image: "images/honey-buzz.jpg" }, // TODO: deluxe or base?
@@ -501,4 +518,23 @@ const GAMES = [
     image: "images/gaijin.jpg", 
     description: "A collector's item for Tamashii fans. Gaijin was the game's original name, and this " +
       "hardcover art book was printed before Awaken Realms changed it. Art book only; the game isn't included." },
+  {
+    section: "big",
+    name: "Oathsworn: Into the Deepwood",
+    price: null,
+    status: "available",
+    image: "images/oathsworn.jpg",
+    contentsConfirmed: false,
+    contents: [
+      "Oathsworn: Into the Deepwood",
+      "Mystery Chest 1",
+      "Mystery Chest 2",
+      "Terrain Box",
+      "Armory",
+      "Hardcover book",
+      "Dice tray",
+    ],
+  },
+  { section: "extra", name: "Marvel Champions: The Rise of Red Skull playmat", price: null, status: "available",
+    image: "images/rise-of-red-skull-playmat.jpg", description: "Just the playmat; the game isn't included." },
 ];
