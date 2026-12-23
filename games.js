@@ -6,16 +6,26 @@
 // status:  "available" | "pending" | "sold"
 //   - sold items are hidden by default (visitors can tick "Show sold")
 // image:   path inside the images/ folder, e.g. "images/wingspan.jpg"
+// moreImages: optional list of extra photos, shown small under the main one
 // sealed:  true shows a "Sealed" badge (everything still in shrink)
 // contents: list of what's included
 // contentsConfirmed: internal tracking only, not shown on the page
 // ============================================================
 
-const LAST_UPDATED = "2026-12-16";
+const LAST_UPDATED = "2026-12-23";
+
+// How buyers reach Michael. This is public, so only use something he's happy to share.
+//   url:       the Google Form's public link, ending in /viewform
+//   gameField: the form's "Which games?" question ID ("entry.123456"), used to fill in
+//              the game's name when someone clicks "Ask about this game"
+//   label:     text on the main button
+// While url is empty, no contact buttons are shown.
+const CONTACT = { url: "", gameField: "", label: "Message me" };
 
 const SECTIONS = [
   { id: "big", title: "Big Kickstarter / all-in games" },
   { id: "small", title: "Standalone games" },
+  { id: "extra", title: "Expansions, accessories and odds & ends" },
 ];
 
 const GAMES = [
@@ -25,7 +35,7 @@ const GAMES = [
     price: 350,
     status: "available",
     sealed: true,
-    image: "",
+    image: "images/iss-vanguard.jpg",
     contentsConfirmed: false,
     contents: [
       "Dreadnaught Pledge (Gameplay All-in, Sundrop)",
@@ -41,7 +51,7 @@ const GAMES = [
     name: "Stars of Akarios",
     price: 100,
     status: "available",
-    image: "",
+    image: "images/stars-of-akarios.jpg",
     contentsConfirmed: true,
     contents: [
       "Stars of Akarios",
@@ -53,13 +63,14 @@ const GAMES = [
     name: "Burncycle",
     price: 250,
     status: "available",
-    image: "",
+    image: "images/burncycle.jpg",
     contentsConfirmed: false,
     contents: [
       "Burncycle core game",
       "BioDefend Corporation",
       "Deluxe Lore Recruitment Portfolio",
       "The Specialists Bots Pack",
+      "Brassmag Miniatures expansion",
     ],
   },
   {
@@ -67,7 +78,7 @@ const GAMES = [
     name: "Unsettled",
     price: 250,
     status: "available",
-    image: "",
+    image: "images/unsettled.jpg",
     contentsConfirmed: false,
     contents: [
       "Unsettled core game (with planets 001 and 002)",
@@ -139,7 +150,7 @@ const GAMES = [
     price: 100,
     status: "available",
     sealed: true,
-    image: "",
+    image: "images/the-shivers.jpg",
     contentsConfirmed: false,
     contents: [
       "The Shivers core game",
@@ -167,7 +178,8 @@ const GAMES = [
     name: "Deep Rock Galactic",
     price: 300,
     status: "available",
-    image: "",
+    image: "images/deep-rock-galactic.jpg",
+    moreImages: ["images/deep-rock-galactic-mat.jpg"],
     contentsConfirmed: false,
     contents: [
       "Deluxe Kickstarter edition",
@@ -195,10 +207,10 @@ const GAMES = [
   },
   {
     section: "big",
-    name: "Great Wall",
+    name: "The Great Wall",
     price: null,
     status: "available",
-    image: "",
+    image: "images/great-wall.jpg",
     contentsConfirmed: false,
     contents: [
       "Base game",
@@ -236,13 +248,14 @@ const GAMES = [
     name: "Endless Winter: Paleoamericans",
     price: null,
     status: "available",
-    image: "",
+    image: "images/endless-winter.jpg",
     contentsConfirmed: false,
     contents: [
       "Endless Winter (Deluxe Edition)",
       "Big Box upgrade",
       "Mammoth Module",
       "Playmats",
+      "Cave Paintings expansion",
     ],
   },
   {
@@ -357,58 +370,97 @@ const GAMES = [
   { section: "small", name: "On Mars", price: null, status: "available", image: "",
     contents: ["Base game", "Expansion"] }, // TODO: which expansion?
   { section: "small", name: "Lisboa", price: null, status: "available", image: "" },
-  { section: "small", name: "Keep the Heroes Out", price: null, status: "available", image: "" },
-  { section: "small", name: "Fuse Countdown", price: null, status: "available", image: "" },
-  { section: "small", name: "Skulk Hollow", price: null, status: "available", image: "" },
-  { section: "small", name: "Molly House", price: null, status: "available", image: "" },
-  { section: "small", name: "Unmatched: Brains and Brawn", price: null, status: "available", image: "" },
-  { section: "small", name: "Unmatched: For King and Country", price: null, status: "available", sealed: true, image: "" },
-  { section: "small", name: "Unmatched: Hell's Kitchen", price: null, status: "available", sealed: true, image: "" },
-  { section: "small", name: "Arkham Horror (board game)", price: null, status: "available", image: "" }, // TODO: which edition?
-  { section: "small", name: "Kick-Ass: The Board Game", price: null, status: "available", image: "" },
-  { section: "small", name: "What a Wonderful World", price: null, status: "available", image: "" },
-  { section: "small", name: "Parks", price: null, status: "available", image: "" },
-  { section: "small", name: "Set a Watch (Deluxe Edition)", price: null, status: "available", image: "" },
-  { section: "small", name: "Batman: Everybody Lies", price: null, status: "available", image: "" },
-  { section: "small", name: "Tales from the Red Dragon Inn", price: null, status: "available", image: "" },
-  { section: "small", name: "Escape the Dark Castle", price: null, status: "available", image: "",
-    contents: ["Base game", "Lots of accessories"] }, // TODO: list them
-  { section: "small", name: "Lizard Wizard (Deluxe)", price: null, status: "available", image: "",
+  { section: "small", name: "Keep the Heroes Out!", price: null, status: "available", image: "images/keep-the-heroes-out.jpg",
+    contents: ["Base game", "Boss Battles expansion", "Guild Master's Revenge expansion",
+      "The Great Dreamer", "Sparkling Guardian (two copies)", "Cozy Dungeon"] },
+  { section: "small", name: "Fuse Countdown", price: null, status: "available", image: "images/fuse-countdown.jpg" },
+  { section: "small", name: "Skulk Hollow", price: null, status: "available", image: "images/skulk-hollow.jpg" },
+  { section: "small", name: "Molly House", price: null, status: "available", image: "images/molly-house.jpg" },
+  { section: "small", name: "Unmatched: Brains and Brawn", price: null, status: "available", image: "images/unmatched-brains-and-brawn.jpg" },
+  { section: "small", name: "Unmatched: For King and Country", price: null, status: "available", sealed: true, image: "images/unmatched-for-king-and-country.jpg" },
+  { section: "small", name: "Unmatched: Hell's Kitchen", price: null, status: "available", sealed: true, image: "images/unmatched-hells-kitchen.jpg" },
+  { section: "small", name: "Arkham Horror (Third Edition)", price: null, status: "available", image: "images/arkham-horror.jpg" },
+  { section: "small", name: "Kick-Ass: The Board Game", price: null, status: "available", image: "images/kick-ass.jpg" },
+  { section: "small", name: "It's a Wonderful World", price: null, status: "available", image: "images/its-a-wonderful-world.jpg" },
+  { section: "small", name: "Parks", price: null, status: "available", image: "images/parks.jpg",
+    contents: ["Base game", "Nightfall expansion"] },
+  { section: "small", name: "Set a Watch (Deluxe Edition)", price: null, status: "available", image: "images/set-a-watch.jpg",
+    contents: ["Deluxe Edition", "Outriders expansion"] },
+  { section: "small", name: "Batman: Everybody Lies", price: null, status: "available", image: "images/batman-everybody-lies.jpg" },
+  { section: "small", name: "Tales from the Red Dragon Inn", price: null, status: "available", image: "images/tales-from-the-red-dragon-inn.jpg" },
+  { section: "small", name: "Escape the Dark Castle", price: null, status: "available", image: "images/escape-the-dark-castle.jpg",
+    contents: ["Base game", "Adventure Pack 1: Cult of the Death Knight", "The Death Book",
+      "Tales from the Dark", "4 prisoner playmats"] },
+  { section: "small", name: "Lizard Wizard (Deluxe)", price: null, status: "available", image: "images/lizard-wizard.jpg",
     contents: ["Deluxe edition", "Playmats"] },
-  { section: "small", name: "Cellulose", price: null, status: "available", sealed: true, image: "" },
-  { section: "small", name: "Terraforming Mars", price: null, status: "available", image: "",
+  { section: "small", name: "Cellulose", price: null, status: "available", sealed: true, image: "images/cellulose.jpg" },
+  { section: "small", name: "Terraforming Mars", price: null, status: "available", image: "images/terraforming-mars.jpg",
     contents: ["Base game"] }, // TODO: Prelude included?
-  { section: "small", name: "Abyss", price: null, status: "available", sealed: true, image: "" },
-  { section: "small", name: "Encyclopedia", price: null, status: "available", sealed: true, image: "" },
-  { section: "small", name: "Bloc by Bloc", price: null, status: "available", sealed: true, image: "",
+  { section: "small", name: "Abyss", price: null, status: "available", sealed: true, image: "images/abyss.jpg" },
+  { section: "small", name: "Encyclopedia", price: null, status: "available", sealed: true, image: "images/encyclopedia.jpg" },
+  { section: "small", name: "Bloc by Bloc: Uprising (3rd Edition)", price: null, status: "available", sealed: true, image: "images/bloc-by-bloc.jpg",
     description: "A smaller Kickstarter game about protest movements." },
-  { section: "small", name: "Project L (Deluxe Big Box)", price: null, status: "available", image: "" },
+  { section: "small", name: "Project L (Deluxe Big Box)", price: null, status: "available", image: "images/project-l.jpg" },
   { section: "small", name: "Cartographers", price: null, status: "available", image: "" },
-  { section: "small", name: "Cartographers Heroes", price: null, status: "available", image: "" },
-  { section: "small", name: "Dune", price: null, status: "available", image: "",
-    description: "The original Dune board game, in a big box with plastic minis." },
-  { section: "small", name: "Great Western Trail (Second Edition)", price: null, status: "available", image: "",
+  { section: "small", name: "Cartographers Heroes", price: null, status: "available", image: "images/cartographers-heroes.jpg" },
+  { section: "small", name: "Dune: Imperium", price: null, status: "available", image: "images/dune-imperium.jpg",
+    description: "Big box with plastic minis." },
+  { section: "small", name: "Great Western Trail (Second Edition)", price: null, status: "available", image: "images/great-western-trail.jpg",
     description: "The newer printing, not the one with three men on the cover." },
-  { section: "small", name: "Pagan: Fate of Roanoke", price: null, status: "available", image: "",
-    contents: ["Base game", "Extras"] }, // TODO: list them
-  { section: "small", name: "Gateway Island", price: null, status: "available", image: "",
+  { section: "small", name: "Pagan: Fate of Roanoke", price: null, status: "available", image: "images/pagan-fate-of-roanoke.jpg",
+    contents: ["Base game", "Playmat", "Wooden token set"] },
+  { section: "small", name: "Gateway Island", price: null, status: "available", image: "images/gateway-island.jpg",
     description: "Small-box game from Van Ryder Games." },
-  { section: "small", name: "Witchcraft!", price: null, status: "available", image: "" },
-  { section: "small", name: "Eschaton", price: null, status: "available", image: "",
-    contents: ["Base game", "Expansion"] },
-  { section: "small", name: "Davy Jones' Locker", price: null, status: "available", image: "",
-    contents: ["Base game", "Ghost Ship expansion", "Playmat"] },
-  { section: "small", name: "Atlantis Rising", price: null, status: "available", image: "" },
+  { section: "small", name: "Witchcraft!", price: null, status: "available", image: "images/witchcraft.jpg" },
+  { section: "small", name: "Eschaton", price: null, status: "available", image: "images/eschaton.jpg",
+    contents: ["Base game", "Sigils of Ruin expansion"] },
+  { section: "small", name: "Davy Jones' Locker", price: null, status: "available", image: "images/davy-jones-locker.jpg",
+    contents: ["The Kraken Wakes (base game)", "Curse of the Ghost Ships expansion", "Playmat", "Kraken Modifiers mat"] },
+  { section: "small", name: "Atlantis Rising", price: null, status: "available", image: "images/atlantis-rising.jpg" },
   { section: "small", name: "Nemo's War", price: null, status: "available", image: "" },
-  { section: "small", name: "The Quest for El Dorado", price: null, status: "available", image: "" },
-  { section: "small", name: "Abomination: The Heir of Frankenstein", price: null, status: "available", image: "" },
-  { section: "small", name: "Honey Buzz", price: null, status: "available", image: "" }, // TODO: deluxe or base?
-  { section: "small", name: "Everdell", price: null, status: "available", image: "",
-    contents: ["Base game", "Bellfaire expansion"] }, // TODO: confirm Bellfaire
-  { section: "small", name: "Final Girl: Krampus add-on", price: null, status: "available", image: "",
+  { section: "small", name: "The Quest for El Dorado", price: null, status: "available", image: "images/quest-for-el-dorado.jpg" },
+  { section: "small", name: "Abomination: The Heir of Frankenstein", price: null, status: "available", image: "images/abomination.jpg" },
+  { section: "small", name: "Honey Buzz", price: null, status: "available", image: "images/honey-buzz.jpg" }, // TODO: deluxe or base?
+  { section: "small", name: "Everdell", price: null, status: "available", image: "images/everdell.jpg",
+    contents: ["Base game", "Bellfaire expansion"] },
+  { section: "extra", name: "Final Girl: Krampus add-on", price: null, status: "available", image: "images/final-girl-krampus.jpg",
     description: "Limited-time add-on, sold separately from the Final Girl bundle." },
-  { section: "small", name: "Mythic Mischief: Ghosts expansion", price: null, status: "available", image: "",
+  { section: "extra", name: "Mythic Mischief: Ghosts expansion", price: null, status: "available", image: "images/mythic-mischief-ghosts.jpg",
     description: "Expansion only; the base game isn't included." },
-  { section: "small", name: "Gloomhaven jigsaw puzzle", price: null, status: "available", image: "",
-    description: "Bought directly from Cephalofair at Gen Con." },
+  { section: "extra", name: "Gloomhaven jigsaw puzzle: The Black Barrow", price: null, status: "available", image: "images/gloomhaven-puzzle.jpg",
+    description: "A 1,000-piece puzzle, not a game. Bought directly from Cephalofair at Gen Con." },
+
+  // ---------------- Added from the 2026-12-23 photos ----------------
+  { section: "small", name: "Root: The Roleplaying Game", price: null, status: "available", image: "images/root-rpg.jpg",
+    moreImages: ["images/root-rpg-bag.jpg"],
+    description: "A bundle for the tabletop RPG set in the world of Root.",
+    contents: ["Travelers & Outsiders book", "Clearing Booklet", "Bertram's Cove Quickstart", "Woodland map",
+      "Clearing record sheets", "Faction Dice Set", "Equipment Deck", "Denizens Deck", "Root tote bag"] }, // TODO: name the illustrated folder/book, back left
+  { section: "small", name: "The Crew: Mission Deep Sea", price: null, status: "available", image: "images/the-crew-mission-deep-sea.jpg" },
+  { section: "small", name: "Boba Mahjong", price: null, status: "available", image: "images/boba-mahjong.jpg",
+    description: "A small game for two players." },
+  { section: "small", name: "ROVE", price: null, status: "available", image: "images/rove.jpg",
+    description: "Wallet-sized games.",
+    contents: ["ROVE: Results-Oriented Versatile Explorer", "2 Expansion Collections"] },
+  { section: "small", name: "Tricks and Treats", price: null, status: "available", image: "images/tricks-and-treats.jpg" },
+  { section: "small", name: "Friday", price: null, status: "available", image: "images/friday.jpg",
+    description: "A solo adventure by Friedemann Friese." },
+  { section: "small", name: "echoes: The Microchip", price: null, status: "available", image: "images/echoes-the-microchip.jpg",
+    description: "An audio mystery game." },
+  { section: "small", name: "Gonza Index", price: null, status: "available", image: "images/gonza-index.jpg",
+    description: "A dice game about trading stocks in a dark future. It shares a universe with Solar 175 but is its own game, so you don't need Solar 175 to play." },
+  { section: "extra", name: "Fantastic Factories: Subterfuge expansion", price: null, status: "available",
+    image: "images/fantastic-factories-subterfuge.jpg", description: "Expansion only; the base game isn't included." },
+  { section: "extra", name: "Fantastic Factories playmat", price: null, status: "available",
+    image: "images/fantastic-factories-playmat.jpg", condition: "The packaging is torn at the top." },
+  { section: "extra", name: "Sail: Seafarers expansion", price: null, status: "available",
+    image: "images/sail-seafarers.jpg", description: "Expansion only; the base game isn't included." },
+  { section: "extra", name: "Marvel Champions: Spider-Ham Hero Pack", price: null, status: "available",
+    image: "images/marvel-champions-spider-ham.jpg", description: "Add-on for Marvel Champions: The Card Game; the core set isn't included." },
+  { section: "extra", name: "Ezra and Nehemiah metal coins", price: null, status: "available",
+    image: "images/ezra-and-nehemiah-metal-coins.jpg", description: "A set of 50 coins. Just the coins; the game isn't included." },
+  { section: "extra", name: "Gaijin art book (Tamashii: Chronicle of Ascend)", price: null, status: "available",
+    image: "images/gaijin.jpg", 
+    description: "A collector's item for Tamashii fans. Gaijin was the game's original name, and this " +
+      "hardcover art book was printed before Awaken Realms changed it. Art book only; the game isn't included." },
 ];

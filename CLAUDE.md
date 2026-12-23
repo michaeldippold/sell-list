@@ -12,8 +12,8 @@ contact details, or minimum prices.
 
 ## Files
 
-- `games.js`: all the game data. Day-to-day updates happen here only.
-- `index.html`: the intro blurb and page skeleton.
+- `games.js`: all the game data, plus `CONTACT` (how buyers reach Michael). Day-to-day updates happen here only.
+- `index.html`: the intro blurb, "How it works" steps and page skeleton.
 - `app.js`: rendering, search, sorting, photo lightbox.
 - `style.css`: dark navy theme with blue/purple accents.
 - `images/`: `me.jpg` plus game photos.
@@ -26,7 +26,8 @@ Fields are documented at the top of the file. Common changes:
   hidden unless a visitor ticks "Show sold".
 - Price: a plain number. The page adds "$" and "OBO". `null` shows "Make an offer".
 - `sealed: true` is only for listings where everything is still in shrink.
-- `section`: `"big"` (Kickstarter / all-in) or `"small"` (standalone).
+- `section`: `"big"` (Kickstarter / all-in) or `"small"` (standalone), or `"extra"` (expansions
+  without a base game, accessories, puzzles).
 - `contentsConfirmed`: tracking only, not shown. Set to `true` once Michael has checked the
   contents. Standalone entries don't have this field yet.
 - Update `LAST_UPDATED` with every content change.
@@ -43,7 +44,8 @@ backdrop, so the listings look like things actually owned. Don't use stock or pu
 - Shrink before committing (about 1200px on the long side, JPEG) and strip metadata, since
   phone photos can contain GPS location. Never commit the originals.
 - Name files in kebab-case after the game, e.g. `images/rising-sun.jpg`, then set `image`.
-- Only one photo per game is supported today. If Michael sends close-ups, add a small gallery.
+- Extra photos of the same game go in `moreImages`; they show small under the main photo.
+- Everything photographed gets a listing, even stray extras and non-games.
 
 ## Already decided
 
@@ -51,7 +53,9 @@ backdrop, so the listings look like things actually owned. Don't use stock or pu
   "the boss fight one" is Primal: The Awakening.
 - The Final Girl Krampus add-on is listed separately from the Final Girl bundle.
 - Cartographers and Cartographers Heroes are separate listings.
-- The intro copy is fine for now. Michael will do a final edit later.
+- Buyers message Michael for everything: questions, price and pickup time. Keep pickup
+  details (where, and who will be there) off the page and out of this repo. He sends those
+  privately once a pickup is agreed.
 
 ## Still open (as of 2026-12-20)
 
@@ -60,10 +64,9 @@ To be settled during the photo session. Remove items as they are resolved.
 - Prices for every game with `price: null`.
 - Contents for The Lord of the Rings: The Card Game and Euthia.
 - Condition for every game, and whether to list Euthia at all.
-- Arkham Horror: which edition?
 - On Mars and Wingspan: which expansion?
 - Terraforming Mars: is Prelude included?
 - Honey Buzz: deluxe or base?
-- Everdell: is it definitely Bellfaire?
-- Frosthaven, Escape the Dark Castle, Pagan: list the accessories and extras.
-- Whether to add contact instructions to the page.
+- Frosthaven: list the accessories.
+- Root RPG: what is the illustrated piece at the back left?
+- Contact is a Google Form (decided). Its link and question ID still need to go in `CONTACT` in `games.js`.

@@ -68,6 +68,38 @@ a { color: var(--blue); }
 }
 .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 0 !important; }
 
+.button {
+  display: inline-block;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+  color: #0e0f1a;
+  font-weight: 700;
+  text-decoration: none;
+}
+.button:hover { filter: brightness(1.1); }
+
+/* ---------- How it works ---------- */
+.how ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.how li {
+  counter-increment: step;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+.how li strong { display: block; margin-bottom: 4px; }
+.how li strong::before { content: counter(step) ". "; color: var(--purple); }
+
 /* ---------- Controls ---------- */
 .controls {
   display: flex;
@@ -142,6 +174,8 @@ a { color: var(--blue); }
   font-size: 0.8rem;
   border: 1px dashed var(--border);
 }
+.game .more { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.game .more img { width: 87px; height: 60px; border-radius: 6px; }
 .game h2 { margin: 0; font-size: 1.2rem; }
 .game h3 {
   margin: 10px 0 4px;
@@ -176,6 +210,8 @@ a { color: var(--blue); }
 .contents li { break-inside: avoid; margin-bottom: 2px; }
 .contents li::marker { color: var(--purple); }
 
+.ask { font-size: 0.9rem; font-weight: 600; }
+
 .tags { margin-top: 6px; display: flex; gap: 6px; }
 .tag {
   font-size: 0.72rem;
@@ -208,7 +244,9 @@ footer { color: var(--muted); font-size: 0.8rem; padding-top: 28px; padding-bott
 @media (max-width: 640px) {
   .intro { flex-direction: column; text-align: center; padding: 24px 18px; }
   .obo { text-align: left; }
+  .how ol { grid-template-columns: 1fr; }
   .game { grid-template-columns: 1fr; }
   .game img, .game .noimg { width: 100%; height: 240px; }
+  .game .more img { width: 110px; height: 76px; }
   .contents { columns: 1; }
 }

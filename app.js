@@ -17,6 +17,14 @@
   const priceText = (g) =>
     hasPrice(g) ? "$" + g.price.toLocaleString() + " OBO" : "Make an offer";
 
+  // Links to the contact form, with the game's name filled in when there is one.
+  function contactLink(text, className, game) {
+    const href = game && CONTACT.gameField
+      ? `${CONTACT.url}?usp=pp_url&${CONTACT.gameField}=${encodeURIComponent(game.name)}`
+      : CONTACT.url;
+    return `<a class="${className}" href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+  }
+
   function sorted(games) {
     const g = [...games];
     const byName = (a, b) => a.name.localeCompare(b.name);
@@ -37,16 +45,21 @@
       status === "pending" && '<span class="tag pending">Pending</span>',
       g.sealed && '<span class="tag sealed">Sealed</span>',
     ].filter(Boolean).join("");
-    const img = g.image
-      ? `<img src="${esc(g.image)}" alt="${esc(g.name)}" loading="lazy"
-           onerror="this.outerHTML='<div class=&quot;noimg&quot;>Photo coming soon</div>'">`
-      : '<div class="noimg">Photo coming soon</div>';
+    const photo = (src) =>
+      `<img src="${esc(src)}" alt="${esc(g.name)}" loading="lazy"
+           onerror="this.outerHTML='<div class=&quot;noimg&quot;>Photo coming soon</div>'">`;
+    const more = g.moreImages?.length
+      ? `<div class="more">${g.moreImages.map(photo).join("")}</div>` : "";
+    const photos = `<div class="photos">
+          ${g.image ? photo(g.image) : '<div class="noimg">Photo coming soon</div>'}
+          ${more}
+        </div>`;
     const contents = g.contents?.length
       ? `<h3>Includes</h3><ul class="contents">${g.contents.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>`
       : "";
     return `
       <article class="game ${status}">
-        ${img}
+        ${photos}
         <div class="body">
           <div class="top">
             <h2>${esc(g.name)}</h2>
@@ -57,6 +70,8 @@
           ${g.condition ? `<p><strong>Condition:</strong> ${esc(g.condition)}</p>` : ""}
           ${g.description ? `<p>${esc(g.description)}</p>` : ""}
           ${contents}
+          ${CONTACT.url && status !== "sold"
+            ? `<p>${contactLink("Ask about this game", "ask", g)}</p>` : ""}
         </div>
       </article>`;
   }
@@ -79,6 +94,12 @@
   document.getElementById("meta").textContent =
     `${available} game${available === 1 ? "" : "s"} still available`;
   document.getElementById("updated").textContent = LAST_UPDATED;
+
+  if (CONTACT.url) {
+    const contact = document.getElementById("contact");
+    contact.innerHTML = contactLink(CONTACT.label, "button");
+    contact.hidden = false;
+  }
 
   // Click a photo to see it full size
   list.addEventListener("click", (e) => {
