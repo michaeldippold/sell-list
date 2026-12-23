@@ -456,7 +456,6 @@ const GAMES = [
   { section: "small", name: "Bloc by Bloc: Uprising (3rd Edition)", price: null, status: "available", sealed: true, image: "images/bloc-by-bloc.jpg",
     description: "A smaller Kickstarter game about protest movements." },
   { section: "small", name: "Project L (Deluxe Big Box)", price: null, status: "available", image: "images/project-l.jpg" },
-  { section: "small", name: "Cartographers", price: null, status: "available", image: "" },
   { section: "small", name: "Cartographers Heroes", price: null, status: "available", image: "images/cartographers-heroes.jpg" },
   { section: "small", name: "Dune: Imperium", price: null, status: "available", image: "images/dune-imperium.jpg",
     description: "Big box with plastic minis." },

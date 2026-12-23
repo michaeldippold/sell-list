@@ -52,7 +52,8 @@ backdrop, so the listings look like things actually owned. Don't use stock or pu
 - The Marvel "Undaunted" sets are Unmatched, "El Dorado" is The Quest for El Dorado, and
   "the boss fight one" is Primal: The Awakening.
 - The Final Girl Krampus add-on is listed separately from the Final Girl bundle.
-- Cartographers and Cartographers Heroes are separate listings.
+- Michael is keeping base Cartographers and Age of Innovation, so don't list them. Cartographers
+  Heroes is for sale.
 - Buyers message Michael for everything: questions, price and pickup time. Keep pickup
   details (where, and who will be there) off the page and out of this repo. He sends those
   privately once a pickup is agreed.
@@ -65,7 +66,7 @@ To be settled during the photo session. Remove items as they are resolved.
 
 - Prices for every game with `price: null`.
 - Condition for every game.
-- Still no photo: Guards of Atlantis II, Cartographers.
+- Still no photo: Guards of Atlantis II.
 - Terraforming Mars: is Prelude included?
 - Honey Buzz: deluxe or base?
 - Oathsworn: what is the black hardcover book? Frosthaven: what are the wooden trackers and hex pieces called?
