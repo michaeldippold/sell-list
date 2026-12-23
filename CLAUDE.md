@@ -64,5 +64,5 @@ backdrop, so the listings look like things actually owned. Don't use stock or pu
 
 To be settled during the photo session. Remove items as they are resolved.
 
-- Prices for every game with `price: null`.
+- Prices: all set as starting points from online listings (2026-12-23). Michael may override any.
 - Condition for every game.
