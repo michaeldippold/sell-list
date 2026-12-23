@@ -526,7 +526,7 @@ const GAMES = [
     contents: ["Base game", "Sigils of Ruin expansion"] },
   { section: "small", name: "Davy Jones' Locker", price: 60, status: "available", image: "images/davy-jones-locker.jpg",
     description: "A pirate adventure in two acts. First you sail around upgrading your ship, then everyone teams up to fight the Kraken.",
-    contents: ["The Kraken Wakes (base game)", "Curse of the Ghost Ships expansion", "Playmat", "Kraken Modifiers mat"] },
+    contents: ["The Kraken Wakes (base game)", "Curse of the Ghost Ships expansion", "Double-sided playmat (one mat, two sides like the game board)"] },
   { section: "small", name: "Atlantis Rising", price: 25, status: "available", image: "images/atlantis-rising.jpg",
     description: "The island is sinking a bit more every round. Work together to gather what you need and build a cosmic gate to get everyone out in time." },
   { section: "small", name: "Nemo's War", price: 40, status: "available", sealed: true, image: "images/nemos-war.jpg",
