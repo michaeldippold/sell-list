@@ -36,7 +36,7 @@ const GAMES = [
   {
     section: "big",
     name: "ISS Vanguard",
-    price: 350,
+    price: 300,
     status: "available",
     sealed: true,
     image: "images/iss-vanguard.jpg",
@@ -80,7 +80,7 @@ const GAMES = [
   {
     section: "big",
     name: "Unsettled",
-    price: 250,
+    price: 175,
     status: "available",
     image: "images/unsettled.jpg",
     contentsConfirmed: false,
@@ -117,7 +117,7 @@ const GAMES = [
   {
     section: "big",
     name: "Rising Sun",
-    price: 200,
+    price: 350,
     status: "available",
     sealed: true,
     image: "images/rising-sun.jpg",
@@ -152,7 +152,7 @@ const GAMES = [
   {
     section: "big",
     name: "The Shivers",
-    price: 100,
+    price: 70,
     status: "available",
     sealed: true,
     image: "images/the-shivers.jpg",
@@ -166,7 +166,7 @@ const GAMES = [
   {
     section: "big",
     name: "Terrorscape",
-    price: 150,
+    price: 225,
     status: "available",
     image: "images/terrorscape.jpg",
     contentsConfirmed: false,
@@ -201,7 +201,7 @@ const GAMES = [
   {
     section: "big",
     name: "After the Empire",
-    price: 200,
+    price: 100,
     status: "available",
     image: "images/after-the-empire.jpg",
     contentsConfirmed: false,
