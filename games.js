@@ -214,7 +214,7 @@ const GAMES = [
   {
     section: "big",
     name: "The Great Wall",
-    price: null,
+    price: 200,
     status: "available",
     image: "images/great-wall.jpg",
     moreImages: ["images/great-wall-playmat.jpg"],
@@ -234,7 +234,7 @@ const GAMES = [
   {
     section: "big",
     name: "Nemesis",
-    price: 300,
+    price: 400,
     status: "available",
     image: "images/nemesis.jpg",
     contentsConfirmed: false,
@@ -254,7 +254,7 @@ const GAMES = [
   {
     section: "big",
     name: "Endless Winter: Paleoamericans",
-    price: null,
+    price: 90,
     status: "available",
     image: "images/endless-winter.jpg",
     contentsConfirmed: false,
@@ -269,13 +269,14 @@ const GAMES = [
   {
     section: "big",
     name: "Wingspan",
-    price: null,
+    price: 125,
     status: "available",
     image: "images/wingspan.jpg",
     contentsConfirmed: false,
     contents: [
       "Base game",
       "Oceania expansion",
+      "Asia expansion (inside the Nesting Box)",
       "Nesting Box",
       "Upgraded eggs",
       "Upgraded wooden player pieces",
@@ -287,7 +288,7 @@ const GAMES = [
   {
     section: "big",
     name: "Scarface 1920",
-    price: null,
+    price: 140,
     status: "available",
     sealed: true,
     image: "images/scarface-1920.jpg",
@@ -305,7 +306,7 @@ const GAMES = [
   {
     section: "big",
     name: "Massive Darkness 2",
-    price: null,
+    price: 500,
     status: "available",
     image: "images/massive-darkness-2.jpg",
     contentsConfirmed: false,
@@ -330,7 +331,7 @@ const GAMES = [
   {
     section: "big",
     name: "The Lord of the Rings: The Card Game",
-    price: null,
+    price: 150,
     status: "available",
     image: "images/lord-of-the-rings-card-game.jpg",
     contentsConfirmed: false,
@@ -346,7 +347,7 @@ const GAMES = [
   {
     section: "big",
     name: "Final Girl",
-    price: null,
+    price: 350,
     status: "available",
     image: "images/final-girl.jpg",
     contentsConfirmed: false,
@@ -364,14 +365,14 @@ const GAMES = [
   {
     section: "big",
     name: "Euthia",
-    price: null,
+    price: 200,
     status: "available",
     image: "images/euthia.jpg",
     contentsConfirmed: false,
     condition:
       "The box lid has a big tear along one of its long top edges, patched with clear packing tape. " +
       "Some of the cardboard towers that hold the card decks are missing. As far as I know they only " +
-      "hold cards, so you can just set the decks on the table. I'll price it well below a new copy.",
+      "hold cards, so you can just set the decks on the table. The price is well below a new copy.",
     contents: [
       "Euthia: Torment of Resurrection",
       "Deluxe Expansion",
@@ -382,7 +383,7 @@ const GAMES = [
   {
     section: "big",
     name: "Frosthaven",
-    price: null,
+    price: 300,
     status: "available",
     image: "images/frosthaven.jpg",
     moreImages: [
@@ -411,7 +412,7 @@ const GAMES = [
   {
     section: "big",
     name: "Middara: Unintentional Malum Act 1",
-    price: null,
+    price: 125,
     status: "available",
     sealed: true,
     image: "images/middara.jpg",
@@ -421,13 +422,13 @@ const GAMES = [
 
   // ---------------- Standalone games ----------------
   // Placeholders until prices, details and photos come in.
-  { section: "small", name: "Slay the Spire: The Board Game (Collector's Edition)", price: null, status: "available", image: "images/slay-the-spire.jpg" },
+  { section: "small", name: "Slay the Spire: The Board Game (Collector's Edition)", price: 160, status: "available", image: "images/slay-the-spire.jpg" },
   { section: "small", name: "Oath: Chronicles of Empire & Exile", price: null, status: "available", image: "images/oath.jpg",
     contents: ["Base game", "Chronicle Book (journal)"] },
-  { section: "small", name: "On Mars", price: null, status: "available", sealed: true, image: "images/on-mars.jpg",
+  { section: "small", name: "On Mars", price: 110, status: "available", sealed: true, image: "images/on-mars.jpg",
     contents: ["Base game", "Alien Invasion expansion", "Upgrade Pack", "Bag of extra wooden pieces"] },
-  { section: "small", name: "Lisboa", price: null, status: "available", sealed: true, image: "images/lisboa.jpg" },
-  { section: "small", name: "Keep the Heroes Out!", price: null, status: "available", image: "images/keep-the-heroes-out.jpg",
+  { section: "small", name: "Lisboa", price: 85, status: "available", sealed: true, image: "images/lisboa.jpg" },
+  { section: "small", name: "Keep the Heroes Out!", price: 100, status: "available", image: "images/keep-the-heroes-out.jpg",
     contents: ["Base game", "Boss Battles expansion", "Guild Master's Revenge expansion",
       "The Great Dreamer", "Sparkling Guardian (two copies)", "Cozy Dungeon"] },
   { section: "small", name: "Fuse Countdown", price: null, status: "available", image: "images/fuse-countdown.jpg" },
@@ -522,7 +523,7 @@ const GAMES = [
   {
     section: "big",
     name: "Oathsworn: Into the Deepwood",
-    price: null,
+    price: 375,
     status: "available",
     image: "images/oathsworn.jpg",
     contentsConfirmed: false,
