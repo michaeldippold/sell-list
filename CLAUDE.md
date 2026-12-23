@@ -56,6 +56,8 @@ backdrop, so the listings look like things actually owned. Don't use stock or pu
 - Buyers message Michael for everything: questions, price and pickup time. Keep pickup
   details (where, and who will be there) off the page and out of this repo. He sends those
   privately once a pickup is agreed.
+- Contact is a Google Form in Michael's account, set up in `CONTACT` in `games.js`. Responses are
+  emailed to him. If the "Which games" question is deleted and remade, `gameField` must be updated.
 
 ## Still open (as of 2026-12-20)
 
@@ -69,4 +71,3 @@ To be settled during the photo session. Remove items as they are resolved.
 - Honey Buzz: deluxe or base?
 - Frosthaven: list the accessories.
 - Root RPG: what is the illustrated piece at the back left?
-- Contact is a Google Form (decided). Its link and question ID still need to go in `CONTACT` in `games.js`.

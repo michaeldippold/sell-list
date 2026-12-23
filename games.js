@@ -20,7 +20,11 @@ const LAST_UPDATED = "2026-12-23";
 //              the game's name when someone clicks "Ask about this game"
 //   label:     text on the main button
 // While url is empty, no contact buttons are shown.
-const CONTACT = { url: "", gameField: "", label: "Message me" };
+const CONTACT = {
+  url: "https://docs.google.com/forms/d/e/1FAIpQLSeRHV5cyn1WgKZkX9H5QSsigVAVDlvN3nxlfognHs3sJHkdtQ/viewform",
+  gameField: "entry.482284967",
+  label: "Message me",
+};
 
 const SECTIONS = [
   { id: "big", title: "Big Kickstarter / all-in games" },
