@@ -66,6 +66,3 @@ To be settled during the photo session. Remove items as they are resolved.
 
 - Prices for every game with `price: null`.
 - Condition for every game.
-- Terraforming Mars: is Prelude included?
-- Honey Buzz: deluxe or base?
-- Root RPG: what is the illustrated piece at the back left?

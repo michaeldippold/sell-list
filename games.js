@@ -452,7 +452,7 @@ const GAMES = [
     contents: ["Deluxe edition", "Playmats"] },
   { section: "small", name: "Cellulose", price: null, status: "available", sealed: true, image: "images/cellulose.jpg" },
   { section: "small", name: "Terraforming Mars", price: null, status: "available", image: "images/terraforming-mars.jpg",
-    contents: ["Base game"] }, // TODO: Prelude included?
+    contents: ["Base game", "Prelude expansion (inside the box)"] },
   { section: "small", name: "Abyss", price: null, status: "available", sealed: true, image: "images/abyss.jpg" },
   { section: "small", name: "Encyclopedia", price: null, status: "available", sealed: true, image: "images/encyclopedia.jpg" },
   { section: "small", name: "Bloc by Bloc: Uprising (3rd Edition)", price: null, status: "available", sealed: true, image: "images/bloc-by-bloc.jpg",
@@ -476,7 +476,7 @@ const GAMES = [
   { section: "small", name: "Nemo's War", price: null, status: "available", image: "images/nemos-war.jpg" },
   { section: "small", name: "The Quest for El Dorado", price: null, status: "available", image: "images/quest-for-el-dorado.jpg" },
   { section: "small", name: "Abomination: The Heir of Frankenstein", price: null, status: "available", image: "images/abomination.jpg" },
-  { section: "small", name: "Honey Buzz", price: null, status: "available", image: "images/honey-buzz.jpg" }, // TODO: deluxe or base?
+  { section: "small", name: "Honey Buzz (Deluxe Edition)", price: null, status: "available", image: "images/honey-buzz.jpg" },
   { section: "small", name: "Everdell", price: null, status: "available", image: "images/everdell.jpg",
     contents: ["Base game", "Bellfaire expansion"] },
   { section: "extra", name: "Final Girl: Krampus add-on", price: null, status: "available", image: "images/final-girl-krampus.jpg",
@@ -491,7 +491,7 @@ const GAMES = [
     moreImages: ["images/root-rpg-bag.jpg"],
     description: "A bundle for the tabletop RPG set in the world of Root.",
     contents: ["Travelers & Outsiders book", "Clearing Booklet", "Bertram's Cove Quickstart", "Woodland map",
-      "Clearing record sheets", "Faction Dice Set", "Equipment Deck", "Denizens Deck", "Root tote bag"] }, // TODO: name the illustrated folder/book, back left
+      "Clearing record sheets", "Faction Dice Set", "Equipment Deck", "Denizens Deck", "Three-panel GM screen", "Root tote bag"] },
   { section: "small", name: "The Crew: Mission Deep Sea", price: null, status: "available", image: "images/the-crew-mission-deep-sea.jpg" },
   { section: "small", name: "Boba Mahjong", price: null, status: "available", image: "images/boba-mahjong.jpg",
     description: "A small game for two players." },
