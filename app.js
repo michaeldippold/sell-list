@@ -86,7 +86,6 @@
     const status = g.status || "available";
     const tags = [
       status === "sold" && '<span class="tag sold">Sold</span>',
-      status === "pending" && '<span class="tag pending">Pending</span>',
       g.sealed && '<span class="tag sealed">Sealed</span>',
     ].filter(Boolean).join("");
     const photo = (src) =>
@@ -105,9 +104,14 @@
         <div class="body">
           <div class="top">
             <h2>${esc(g.name)}</h2>
-            <span class="price">${priceText(g)}</span>
+            <div class="badges">
+              ${status === "pending" ? '<span class="hold">On hold</span>' : ""}
+              <span class="price">${priceText(g)}</span>
+            </div>
           </div>
           ${tags ? `<div class="tags">${tags}</div>` : ""}
+          ${status === "pending"
+            ? '<p class="hold-note">Someone is deciding on this one. You can still message me in case it falls through.</p>' : ""}
           ${g.facts ? `<div class="facts">${esc(g.facts)}</div>` : ""}
           ${g.condition ? `<p><strong>Condition:</strong> ${esc(g.condition)}</p>` : ""}
           ${g.description ? `<p>${esc(g.description)}</p>` : ""}
@@ -132,9 +136,10 @@
       (q ? "<p>No games match that search.</p>" : "<p>Everything's gone! Thanks for looking.</p>");
   }
 
-  const available = GAMES.filter((g) => g.status !== "sold").length;
+  const onHold = GAMES.filter((g) => g.status === "pending").length;
+  const available = GAMES.filter((g) => g.status !== "sold").length - onHold;
   document.getElementById("meta").textContent =
-    `${available} game${available === 1 ? "" : "s"} still available`;
+    `${available} game${available === 1 ? "" : "s"} still available${onHold ? `, ${onHold} on hold` : ""}`;
   document.getElementById("updated").textContent = LAST_UPDATED;
 
   if (CONTACT.url) {

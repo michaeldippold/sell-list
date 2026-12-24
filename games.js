@@ -5,6 +5,7 @@
 // price:   number, or null to show "Make an offer"
 // status:  "available" | "pending" | "sold"
 //   - sold items are hidden by default (visitors can tick "Show sold")
+//   - pending shows an "On hold" badge and a faded photo
 // image:   path inside the images/ folder, e.g. "images/wingspan.jpg"
 // moreImages: optional list of extra photos, shown in a swipeable gallery after the main one
 // sealed:  true shows a "Sealed" badge (everything still in shrink)
@@ -84,7 +85,7 @@ const GAMES = [
     section: "big",
     name: "Unsettled",
     price: 175,
-    status: "available",
+    status: "pending",
     image: "images/unsettled.jpg",
     description: "A co-op survival game about scientists stranded in deep space. Every planet is its own weird puzzle, with its own rules and story to figure out.",
     contentsConfirmed: false,
@@ -268,7 +269,7 @@ const GAMES = [
     section: "big",
     name: "Endless Winter: Paleoamericans",
     price: 90,
-    status: "available",
+    status: "pending",
     image: "images/endless-winter.jpg",
     description: "Guide a tribe through the last Ice Age, hunting, settling new land and raising megaliths. A smooth mix of deck building and worker placement.",
     contentsConfirmed: false,
