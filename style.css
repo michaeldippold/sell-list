@@ -7,6 +7,7 @@
   --muted: #9ea0c0;
   --blue: #5aa9ff;
   --purple: #9b7bff;
+  --action: #ffb15c;
   --sold: #ff7b8a;
   --pending: #ffd166;
   --sealed: #6fe3c1;
@@ -68,16 +69,19 @@ a { color: var(--blue); }
 }
 .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 0 !important; }
 
+/* Anything that opens the contact form. Kept unlike the price tags, which aren't clickable. */
 .button {
   display: inline-block;
-  padding: 9px 20px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--blue), var(--purple));
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: var(--action);
   color: #0e0f1a;
   font-weight: 700;
   text-decoration: none;
 }
 .button:hover { filter: brightness(1.1); }
+.button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.button.small { padding: 7px 14px; margin-top: 6px; font-size: 0.9rem; }
 
 /* ---------- How it works ---------- */
 .how ol {
@@ -174,8 +178,51 @@ a { color: var(--blue); }
   font-size: 0.8rem;
   border: 1px dashed var(--border);
 }
-.game .more { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.game .more img { width: 87px; height: 60px; border-radius: 6px; }
+
+/* ---------- Photo gallery (cards and full-size viewer) ---------- */
+.photos { min-width: 0; }
+.gallery { position: relative; }
+.strip {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.strip::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.slide img { display: block; }
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  padding: 0 0 4px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(14,15,26,0.75);
+  color: var(--text);
+  font: 700 1.5rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.nav:hover { background: var(--purple); color: var(--bg); }
+.nav:disabled { display: none; }
+.nav.prev { left: 6px; }
+.nav.next { right: 6px; }
+.count {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: rgba(14,15,26,0.75);
+  color: var(--text);
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+
 .game h2 { margin: 0; font-size: 1.2rem; }
 .game h3 {
   margin: 10px 0 4px;
@@ -210,8 +257,6 @@ a { color: var(--blue); }
 .contents li { break-inside: avoid; margin-bottom: 2px; }
 .contents li::marker { color: var(--purple); }
 
-.ask { font-size: 0.9rem; font-weight: 600; }
-
 .tags { margin-top: 6px; display: flex; gap: 6px; }
 .tag {
   font-size: 0.72rem;
@@ -236,10 +281,14 @@ footer { color: var(--muted); font-size: 0.8rem; padding-top: 28px; padding-bott
   position: fixed; inset: 0;
   max-width: none; padding: 0;
   background: rgba(5,5,15,0.92);
-  display: grid; place-items: center;
+  z-index: 10;
   cursor: zoom-out;
 }
+.lightbox .gallery, .lightbox .strip { height: 100%; }
+.lightbox .slide { display: grid; place-items: center; }
 .lightbox img { max-width: 95vw; max-height: 95vh; }
+.lightbox .nav { width: 46px; height: 46px; font-size: 2rem; }
+.lightbox .count { bottom: 14px; font-size: 0.9rem; }
 
 @media (max-width: 640px) {
   .intro { flex-direction: column; text-align: center; padding: 24px 18px; }
@@ -247,6 +296,5 @@ footer { color: var(--muted); font-size: 0.8rem; padding-top: 28px; padding-bott
   .how ol { grid-template-columns: 1fr; }
   .game { grid-template-columns: 1fr; }
   .game img, .game .noimg { width: 100%; height: 240px; }
-  .game .more img { width: 110px; height: 76px; }
   .contents { columns: 1; }
 }

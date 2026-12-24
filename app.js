@@ -38,6 +38,50 @@
     }
   }
 
+  // A row of photos to swipe through. Arrows and a counter appear when there's more than one.
+  function gallery(slides) {
+    const n = slides.length;
+    return `<div class="gallery">
+      <div class="strip">${slides.map((s) => `<div class="slide">${s}</div>`).join("")}</div>
+      ${n > 1 ? `
+        <button type="button" class="nav prev" data-step="-1" aria-label="Previous photo" disabled>&#8249;</button>
+        <button type="button" class="nav next" data-step="1" aria-label="Next photo">&#8250;</button>
+        <span class="count">1 / ${n}</span>` : ""}
+    </div>`;
+  }
+
+  const slideIndex = (strip) => Math.round(strip.scrollLeft / (strip.clientWidth || 1));
+
+  function move(gal, step) {
+    const strip = gal.querySelector(".strip");
+    const last = strip.children.length - 1;
+    // Quick repeat clicks count from where the last one was headed.
+    const to = Math.min(last, Math.max(0, (strip.target ?? slideIndex(strip)) + step));
+    strip.target = to;
+    strip.scrollTo({ left: to * strip.clientWidth, behavior: "smooth" });
+  }
+
+  // Keeps the counter and arrows right however the photo was changed.
+  // Scroll events don't bubble, so this listens in the capture phase.
+  document.addEventListener("scroll", (e) => {
+    const strip = e.target;
+    if (!strip.classList?.contains("strip")) return;
+    clearTimeout(strip.timer);
+    strip.timer = setTimeout(() => { strip.target = undefined; }, 150);
+    const gal = strip.parentElement;
+    const count = gal.querySelector(".count");
+    if (!count) return;
+    const i = slideIndex(strip), n = strip.children.length;
+    count.textContent = `${i + 1} / ${n}`;
+    gal.querySelector(".prev").disabled = i === 0;
+    gal.querySelector(".next").disabled = i === n - 1;
+  }, true);
+
+  document.addEventListener("click", (e) => {
+    const nav = e.target.closest(".nav");
+    if (nav) move(nav.closest(".gallery"), Number(nav.dataset.step));
+  });
+
   function card(g) {
     const status = g.status || "available";
     const tags = [
@@ -48,11 +92,9 @@
     const photo = (src) =>
       `<img src="${esc(src)}" alt="${esc(g.name)}" loading="lazy"
            onerror="this.outerHTML='<div class=&quot;noimg&quot;>Photo coming soon</div>'">`;
-    const more = g.moreImages?.length
-      ? `<div class="more">${g.moreImages.map(photo).join("")}</div>` : "";
+    const shots = [g.image, ...(g.moreImages || [])].filter(Boolean).map(photo);
     const photos = `<div class="photos">
-          ${g.image ? photo(g.image) : '<div class="noimg">Photo coming soon</div>'}
-          ${more}
+          ${shots.length ? gallery(shots) : '<div class="noimg">Photo coming soon</div>'}
         </div>`;
     const contents = g.contents?.length
       ? `<h3>Includes</h3><ul class="contents">${g.contents.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>`
@@ -71,7 +113,7 @@
           ${g.description ? `<p>${esc(g.description)}</p>` : ""}
           ${contents}
           ${CONTACT.url && status !== "sold"
-            ? `<p>${contactLink("Ask about this game", "ask", g)}</p>` : ""}
+            ? `<p>${contactLink("Ask about this game", "button small", g)}</p>` : ""}
         </div>
       </article>`;
   }
@@ -101,14 +143,29 @@
     contact.hidden = false;
   }
 
-  // Click a photo to see it full size
+  // Click a photo to see it full size, with the same game's other photos alongside
+  let box = null;
+  function closeBox() {
+    box?.remove();
+    box = null;
+  }
   list.addEventListener("click", (e) => {
     if (e.target.tagName !== "IMG") return;
-    const box = document.createElement("div");
+    const imgs = [...e.target.closest(".gallery").querySelectorAll("img")];
+    closeBox();
+    box = document.createElement("div");
     box.className = "lightbox";
-    box.innerHTML = `<img src="${e.target.src}" alt="">`;
-    box.onclick = () => box.remove();
+    box.innerHTML = gallery(imgs.map((i) => `<img src="${esc(i.src)}" alt="${esc(i.alt)}">`));
+    box.onclick = (ev) => { if (!ev.target.closest(".nav")) closeBox(); };
     document.body.appendChild(box);
+    const strip = box.querySelector(".strip");
+    strip.scrollLeft = imgs.indexOf(e.target) * strip.clientWidth;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (!box) return;
+    if (e.key === "Escape") closeBox();
+    if (e.key === "ArrowLeft") move(box.querySelector(".gallery"), -1);
+    if (e.key === "ArrowRight") move(box.querySelector(".gallery"), 1);
   });
 
   searchEl.addEventListener("input", render);

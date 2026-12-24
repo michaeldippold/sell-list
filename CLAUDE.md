@@ -15,8 +15,9 @@ contact details, or minimum prices.
 - `games.js`: all the game data, plus `CONTACT` (how buyers reach Michael). Day-to-day updates happen here only.
 - `index.html`: the intro blurb, "How it works" steps and page skeleton.
 - `app.js`: rendering, search, sorting, photo lightbox.
-- `style.css`: dark navy theme with blue/purple accents.
-- `images/`: `me.jpg` plus game photos.
+- `style.css`: dark navy theme with blue/purple accents. Orange buttons open the contact form.
+- `images/`: `me.jpg`, `share-preview.jpg` (1200x630, shown when the link is shared; set in `index.html`)
+  plus game photos.
 
 ## Updating games.js
 
@@ -44,7 +45,7 @@ backdrop, so the listings look like things actually owned. Don't use stock or pu
 - Shrink before committing (about 1200px on the long side, JPEG) and strip metadata, since
   phone photos can contain GPS location. Never commit the originals.
 - Name files in kebab-case after the game, e.g. `images/rising-sun.jpg`, then set `image`.
-- Extra photos of the same game go in `moreImages`; they show small under the main photo.
+- Extra photos of the same game go in `moreImages`; visitors swipe or click arrows to see them.
 - Everything photographed gets a listing, even stray extras and non-games.
 
 ## Already decided

@@ -6,7 +6,7 @@
 // status:  "available" | "pending" | "sold"
 //   - sold items are hidden by default (visitors can tick "Show sold")
 // image:   path inside the images/ folder, e.g. "images/wingspan.jpg"
-// moreImages: optional list of extra photos, shown small under the main one
+// moreImages: optional list of extra photos, shown in a swipeable gallery after the main one
 // sealed:  true shows a "Sealed" badge (everything still in shrink)
 // contents: list of what's included
 // contentsConfirmed: internal tracking only, not shown on the page
