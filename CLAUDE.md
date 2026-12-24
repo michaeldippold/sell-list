@@ -57,9 +57,9 @@ backdrop, so the listings look like things actually owned. Don't use stock or pu
 - The Final Girl Krampus add-on is listed separately from the Final Girl bundle.
 - Michael is keeping base Cartographers and Age of Innovation, so don't list them. Cartographers
   Heroes is for sale.
-- Buyers message Michael for everything: questions, price and pickup time. Keep pickup
-  details (where, and who will be there) off the page and out of this repo. He sends those
-  privately once a pickup is agreed.
+- Buyers message Michael for everything: questions, price and pickup time. The page
+  says pickup is in Pleasant Hill, and nothing more specific. Keep the address and who will be
+  there off the page and out of this repo. He sends those privately once a pickup is agreed.
 - Contact is a Google Form in Michael's account, set up in `CONTACT` in `games.js`. Responses are
   emailed to him. If the "Which games" question is deleted and remade, `gameField` must be updated.
 
