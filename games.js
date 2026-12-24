@@ -464,7 +464,7 @@ const GAMES = [
     description: "A two-player duel between a band of little foxes and one giant guardian. The foxes climb right onto the beast to take it down." },
   { section: "small", name: "Molly House", price: 40, status: "available", sealed: true, image: "images/molly-house.jpg",
     description: "Throw parties and find joy in the queer underground of 18th-century London while trying to keep the constables away. From Jo Kelly and Root designer Cole Wehrle." },
-  { section: "small", name: "Unmatched: Marvel set (3 boxes + promo)", price: 60, status: "available", image: "images/unmatched-marvel-set.jpg",
+  { section: "small", name: "Unmatched: Marvel set (3 boxes + promo)", price: 60, status: "pending", image: "images/unmatched-marvel-set.jpg",
     condition: "Hell's Kitchen and For King and Country are sealed. Brains and Brawn has been opened.",
     description: "Quick one-on-one duels where every hero has their own deck and style. Mix and match fighters from all three boxes. Only want one? Ask; they're $20 each on their own, and the Black Panther promo goes with For King and Country, since that's the box he's in.",
     contents: [
