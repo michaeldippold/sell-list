@@ -489,7 +489,7 @@ const GAMES = [
     description: "A co-op detective game set in Gotham. Follow leads through a series of linked cases, while each investigator has a secret goal of their own." },
   { section: "small", name: "Tales from the Red Dragon Inn", price: 50, status: "available", image: "images/tales-from-the-red-dragon-inn.jpg",
     description: "The tavern regulars from The Red Dragon Inn go on an actual adventure. A light-hearted co-op dungeon crawl with a full campaign." },
-  { section: "small", name: "Escape the Dark Castle", price: 45, status: "pending", image: "images/escape-the-dark-castle.jpg",
+  { section: "small", name: "Escape the Dark Castle", price: 45, status: "sold", image: "images/escape-the-dark-castle.jpg",
     description: "A quick co-op adventure in the style of old-school 1980s fantasy gamebooks. Flip a card, roll the dice and hope everyone makes it out.",
     contents: ["Base game", "Adventure Pack 1: Cult of the Death Knight", "The Death Book",
       "Tales from the Dark", "4 prisoner playmats"] },
