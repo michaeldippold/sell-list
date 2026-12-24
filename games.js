@@ -534,7 +534,7 @@ const GAMES = [
     description: "Captain Nemo and the Nautilus take on the world, based on Twenty Thousand Leagues Under the Sea. Mainly a solo game, with a story that comes out differently every time." },
   { section: "small", name: "The Quest for El Dorado", price: 15, status: "pending", image: "images/quest-for-el-dorado.jpg",
     description: "Race through the jungle to find the city of gold, building a better deck of explorers as you go. Easy to learn and great with families." },
-  { section: "small", name: "Abomination: The Heir of Frankenstein", price: 35, status: "pending", image: "images/abomination.jpg",
+  { section: "small", name: "Abomination: The Heir of Frankenstein", price: 35, status: "sold", image: "images/abomination.jpg",
     description: "Frankenstein's creature wants a companion, and you're one of the scientists building it. Gather, um, materials around 1819 Paris and bring your creation to life." },
   { section: "small", name: "Honey Buzz (Deluxe Edition)", price: 40, status: "available", image: "images/honey-buzz.jpg",
     description: "Build a beehive, gather nectar and sell honey to the woodland animals. Charming, with more strategy than it looks." },
