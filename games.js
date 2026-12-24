@@ -562,7 +562,7 @@ const GAMES = [
   { section: "small", name: "ROVE", price: 10, status: "available", image: "images/rove.jpg",
     description: "A solo puzzle in a wallet. You move the parts of a little space robot around to match patterns and complete its missions.",
     contents: ["ROVE: Results-Oriented Versatile Explorer", "2 Expansion Collections"] },
-  { section: "small", name: "Tricks and Treats", price: 5, status: "available", image: "images/tricks-and-treats.jpg",
+  { section: "small", name: "Tricks and Treats", price: 5, status: "sold", image: "images/tricks-and-treats.jpg",
     description: "A fast Halloween bluffing game. Fill your candy basket without letting anyone figure out which one is yours." },
   { section: "small", name: "Friday", price: 5, status: "available", image: "images/friday.jpg",
     description: "A solo card game by Friedemann Friese. You're Friday, helping a hapless Robinson Crusoe survive the island and get tough enough to beat the pirates." },
