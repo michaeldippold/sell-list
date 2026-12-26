@@ -579,7 +579,7 @@ const GAMES = [
   { section: "extra", name: "Sail: Seafarers expansion", price: 5, status: "sold", sealed: true,
     image: "images/sail-seafarers.jpg", description: "Expansion only; the base game isn't included." },
   { section: "extra", name: "Marvel Champions: Spider-Ham Hero Pack", price: 5, status: "pending", sealed: true,
-    image: "images/marvel-champions-spider-ham.jpg", description: "I have two of these, and both are on hold. The price is for one. Add-on for Marvel Champions: The Card Game; the core set isn't included." },
+    image: "images/marvel-champions-spider-ham.jpg", description: "Add-on for Marvel Champions: The Card Game; the core set isn't included." },
   { section: "extra", name: "Ezra and Nehemiah metal coins", price: 10, status: "sold", sealed: true,
     image: "images/ezra-and-nehemiah-metal-coins.jpg", description: "A set of 50 coins. Just the coins; the game isn't included." },
   { section: "extra", name: "Gaijin art book (Tamashii: Chronicle of Ascend)", price: 10, status: "sold",
