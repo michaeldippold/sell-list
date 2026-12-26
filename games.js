@@ -13,7 +13,7 @@
 // contentsConfirmed: internal tracking only, not shown on the page
 // ============================================================
 
-const LAST_UPDATED = "2026-12-24";
+const LAST_UPDATED = "2026-12-26";
 
 // How buyers reach Michael. This is public, so only use something he's happy to share.
 //   url:       the Google Form's public link, ending in /viewform
@@ -498,7 +498,7 @@ const GAMES = [
     contents: ["Deluxe edition", "Playmats"] },
   { section: "small", name: "Cellulose", price: 25, status: "available", sealed: true, image: "images/cellulose.jpg",
     description: "A worker placement game set inside a plant cell. Gather resources, run photosynthesis and build up the cell wall, with real science behind it." },
-  { section: "small", name: "Terraforming Mars", price: 45, status: "pending", image: "images/terraforming-mars.jpg",
+  { section: "small", name: "Terraforming Mars", price: 45, status: "sold", image: "images/terraforming-mars.jpg",
     description: "Run a corporation making Mars livable by raising the temperature, the oxygen and the oceans. A modern classic with a huge deck of project cards.",
     contents: ["Base game", "Prelude expansion (inside the box)"] },
   { section: "small", name: "Abyss", price: 35, status: "available", sealed: true, image: "images/abyss.jpg",
