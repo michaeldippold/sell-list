@@ -541,7 +541,7 @@ const GAMES = [
   { section: "small", name: "Everdell", price: 60, status: "available", image: "images/everdell.jpg",
     description: "Build a little woodland city of critters and buildings over the course of the seasons. Adorable art and a surprisingly meaty game.",
     contents: ["Base game", "Bellfaire expansion"] },
-  { section: "extra", name: "Final Girl: Krampus add-on", price: 15, status: "pending", sealed: true, image: "images/final-girl-krampus.jpg",
+  { section: "extra", name: "Final Girl: Krampus add-on", price: 15, status: "sold", sealed: true, image: "images/final-girl-krampus.jpg",
     description: "Limited-time add-on, sold separately from the Final Girl bundle." },
   { section: "extra", name: "Mythic Mischief: Ghosts expansion", price: 5, status: "available", sealed: true, image: "images/mythic-mischief-ghosts.jpg",
     description: "Expansion only; the base game isn't included." },
