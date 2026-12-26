@@ -367,7 +367,7 @@ const GAMES = [
     section: "big",
     name: "Final Girl",
     price: 350,
-    status: "available",
+    status: "pending",
     image: "images/final-girl.jpg",
     description: "A solo game where you're the last survivor in a slasher movie. Each feature film box pairs a killer with a location, and you can mix and match them.",
     contentsConfirmed: false,
