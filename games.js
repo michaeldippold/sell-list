@@ -13,7 +13,7 @@
 // contentsConfirmed: internal tracking only, not shown on the page
 // ============================================================
 
-const LAST_UPDATED = "2026-12-26";
+const LAST_UPDATED = "2026-12-27";
 
 // How buyers reach Michael. This is public, so only use something he's happy to share.
 //   url:       the Google Form's public link, ending in /viewform
@@ -367,7 +367,7 @@ const GAMES = [
     section: "big",
     name: "Final Girl",
     price: 350,
-    status: "pending",
+    status: "sold",
     image: "images/final-girl.jpg",
     description: "A solo game where you're the last survivor in a slasher movie. Each feature film box pairs a killer with a location, and you can mix and match them.",
     contentsConfirmed: false,
@@ -493,7 +493,7 @@ const GAMES = [
     description: "A quick co-op adventure in the style of old-school 1980s fantasy gamebooks. Flip a card, roll the dice and hope everyone makes it out.",
     contents: ["Base game", "Adventure Pack 1: Cult of the Death Knight", "The Death Book",
       "Tales from the Dark", "4 prisoner playmats"] },
-  { section: "small", name: "Lizard Wizard (Deluxe)", price: 35, status: "pending", image: "images/lizard-wizard.jpg",
+  { section: "small", name: "Lizard Wizard (Deluxe)", price: 35, status: "sold", image: "images/lizard-wizard.jpg",
     description: "Trade potion ingredients, bid on wizards, build towers and collect familiars. A light economic game from the designer of Raccoon Tycoon.",
     contents: ["Deluxe edition", "Playmats"] },
   { section: "small", name: "Cellulose", price: 25, status: "sold", sealed: true, image: "images/cellulose.jpg",
