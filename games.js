@@ -532,7 +532,7 @@ const GAMES = [
     description: "The island is sinking a bit more every round. Work together to gather what you need and build a cosmic gate to get everyone out in time." },
   { section: "small", name: "Nemo's War", price: 40, status: "sold", sealed: true, image: "images/nemos-war.jpg",
     description: "Captain Nemo and the Nautilus take on the world, based on Twenty Thousand Leagues Under the Sea. Mainly a solo game, with a story that comes out differently every time." },
-  { section: "small", name: "The Quest for El Dorado", price: 15, status: "pending", image: "images/quest-for-el-dorado.jpg",
+  { section: "small", name: "The Quest for El Dorado", price: 15, status: "sold", image: "images/quest-for-el-dorado.jpg",
     description: "Race through the jungle to find the city of gold, building a better deck of explorers as you go. Easy to learn and great with families." },
   { section: "small", name: "Abomination: The Heir of Frankenstein", price: 35, status: "sold", image: "images/abomination.jpg",
     description: "Frankenstein's creature wants a companion, and you're one of the scientists building it. Gather, um, materials around 1819 Paris and bring your creation to life." },
