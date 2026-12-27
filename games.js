@@ -176,7 +176,7 @@ const GAMES = [
     section: "big",
     name: "Terrorscape",
     price: 225,
-    status: "pending",
+    status: "sold",
     image: "images/terrorscape.jpg",
     description: "One player is the killer and everyone else is trying to escape the mansion. A big 3D house sits between the two sides, so the killer has to guess where you're hiding.",
     contentsConfirmed: false,
